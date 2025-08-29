@@ -1,0 +1,34 @@
+{
+  "name": "@bfr/test",
+  "version": "1.0.0",
+  "description": "Modern, dependency-free testing framework for Haxe with async support, coverage, and rich assertions",
+  "main": "build.hxml",
+  "bin": {
+    "bfr-test": "./bin/bfr-test"
+  },
+  "scripts": {
+    "preinstall": "haxelib newrepo",
+    "postinstall": "npx @bfr/dephx",
+    "test": "npm run test:all",
+    "test:js": "haxe self-test-js.hxml && node bin/self-tests.js",
+    "test:cpp": "haxe self-test-cpp.hxml && ./bin/cpp/self-tests/SelfTestMain",
+    "test:interp": "haxe self-test-interp.hxml",
+    "test:console": "BFR_TEST_FORMAT=console npm run test:js",
+    "test:json": "BFR_TEST_FORMAT=json npm run test:js",
+    "test:verbose": "BFR_TEST_VERBOSE=true npm run test:js",
+    "test:all": "npm run test:js && npm run test:interp && npm run test:cpp && npm run test:console && npm run test:json && npm run test:verbose"
+  },
+  "keywords": [
+    "haxe"
+  ],
+  "author": "buffering.dev",
+  "license": "MIT",
+  "devDependencies": {
+    "@bfr/dephx": "file:../bfr-dephx",
+    "@bfr/async": "file:../bfr-async"
+  },
+  "haxeDependencies": {
+    "hxcpp": "4.3.2",
+    "hxjava": "4.2.0"
+  }
+}

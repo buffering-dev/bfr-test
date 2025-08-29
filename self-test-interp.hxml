@@ -1,0 +1,7 @@
+# Self-test build for interpreter
+
+-cp src
+-cp ../bfr-async/src
+-cp self-tests
+-main SelfTestMain
+--interp

@@ -1,0 +1,5 @@
+.haxelib/
+node_modules/
+.github/instructions/
+.github/prompts/
+bin/

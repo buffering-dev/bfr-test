@@ -1,0 +1,18 @@
+{
+	"name": "bfr-test",
+	"url": "https://github.com/buffering-dev/bfr-test",
+	"license": "MIT",
+	"tags": [
+		"testing",
+		"async",
+		"coverage",
+		"assertions"
+	],
+	"description": "Modern, dependency-free testing framework for Haxe with async support, coverage, and rich assertions",
+	"version": "1.0.0",
+	"releasenote": "Initial release of bfr.test framework",
+	"contributors": [
+		"buffering.dev"
+	],
+	"dependencies": {}
+}

@@ -1,0 +1,9 @@
+# Self-test builds for bfr-test framework
+
+-cp src
+-cp ../bfr-async/src
+-cp self-tests
+-lib hxnodejs
+-main SelfTestMain
+-js bin/self-tests.js
+-D nodejs

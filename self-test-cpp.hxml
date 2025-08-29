@@ -1,0 +1,7 @@
+# Self-test build for C++ platform
+
+-cp src
+-cp ../bfr-async/src
+-cp self-tests
+-main SelfTestMain
+-cpp bin/cpp/self-tests
