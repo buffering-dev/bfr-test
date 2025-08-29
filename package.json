@@ -16,7 +16,8 @@
     "test:console": "BFR_TEST_FORMAT=console npm run test:js",
     "test:json": "BFR_TEST_FORMAT=json npm run test:js",
     "test:verbose": "BFR_TEST_VERBOSE=true npm run test:js",
-    "test:all": "npm run test:js && npm run test:interp && npm run test:cpp && npm run test:console && npm run test:json && npm run test:verbose"
+    "test:all": "npm run test:js && npm run test:interp && npm run test:cpp && npm run test:console && npm run test:json && npm run test:verbose",
+    "code-quality": "haxelib run checkstyle -s src"
   },
   "keywords": [
     "haxe"
@@ -29,6 +30,8 @@
   },
   "haxeDependencies": {
     "hxcpp": "4.3.2",
-    "hxjava": "4.2.0"
+    "hxjava": "4.2.0",
+    "checkstyle": "2.9.0",
+    "hxnodejs": "12.2.0"
   }
 }

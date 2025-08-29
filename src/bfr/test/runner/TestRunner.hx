@@ -4,8 +4,8 @@ import bfr.async.Promise;
 import bfr.test.TestResult;
 import bfr.test.TestStatus;
 import bfr.test.annotations.TestInfo;
+import bfr.test.execution.TestContext;
 import bfr.test.reporters.Reporter;
-import bfr.test.runner.TestContext;
 import bfr.test.runner.TestExecutor;
 
 /**

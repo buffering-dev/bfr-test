@@ -4,8 +4,8 @@ import bfr.async.Promise;
 import bfr.test.TestResult;
 import bfr.test.TestStatus;
 import bfr.test.annotations.TestInfo;
+import bfr.test.execution.TestContext;
 import bfr.test.reporters.Reporter;
-import bfr.test.runner.TestContext;
 import bfr.test.runner.TestExecutor;
 import bfr.test.runner.TestRunner.TestRunResult as OldTestRunResult;
 
@@ -122,7 +122,7 @@ class Runner {
 
 		var test = testCase.tests[0];
 		var remainingTests = testCase.tests.slice(1);
-		var context = new bfr.test.runner.TestContext.DefaultTestContext(test);
+		var context = new bfr.test.execution.TestContext.DefaultTestContext(test);
 
 		var resultPromise = if (test.isAsync) {
 			executor.executeAsync(testCase.instance, test, context);

@@ -6,9 +6,9 @@ import bfr.test.reporters.ConsoleColor;
 import bfr.test.runner.TestRunner.TestRunResult;
 
 /**
- * GitHub Actions compatible reporter format
- * Uses GitHub Actions workflow commands for annotations and grouping
- */
+	GitHub Actions compatible reporter format
+	Uses GitHub Actions workflow commands for annotations and grouping
+**/
 class GitHubReporter implements Reporter {
 	final useColors:Bool;
 	final verbose:Bool;
@@ -35,16 +35,20 @@ class GitHubReporter implements Reporter {
 	}
 
 	public function onTestComplete(result:TestResult):Void {
-		var status = getStatusText(result.status);
-		var duration = formatDuration(result.durationMs);
+		final status = getStatusText(result.status);
+		final duration = formatDuration(result.durationMs);
 
-		// Create GitHub Actions annotations for failures and errors
+		createGitHubAnnotation(result);
+		outputTestResult(result, status, duration);
+	}
+
+	function createGitHubAnnotation(result:TestResult):Void {
 		switch (result.status) {
 			case Failed:
-				var message = result.message.length > 0 ? result.message : "Test failed";
+				final message = result.message.length > 0 ? result.message : "Test failed";
 				println('::error title=Test Failed::${currentSuite}::${result.name} - ${message}');
 			case Error:
-				var message = result.message.length > 0 ? result.message : "Test error";
+				final message = result.message.length > 0 ? result.message : "Test error";
 				println('::error title=Test Error::${currentSuite}::${result.name} - ${message}');
 			case Timeout:
 				println('::error title=Test Timeout::${currentSuite}::${result.name} - Test timed out');
@@ -54,13 +58,15 @@ class GitHubReporter implements Reporter {
 				}
 			case _:
 		}
+	}
 
+	function outputTestResult(result:TestResult, status:String, duration:String):Void {
 		if (verbose || result.status != TestStatus.Passed) {
-			var line = '  ${status} ${result.name} ${duration}';
+			final line = '  ${status} ${result.name} ${duration}';
 			println(color(line, getStatusColor(result.status)));
 
 			if (result.message.length > 0) {
-				var indentedMessage = result.message.split('\n').map(l -> '    ${l}').join('\n');
+				final indentedMessage = result.message.split('\n').map(l -> '    ${l}').join('\n');
 				println(color(indentedMessage, getStatusColor(result.status)));
 			}
 		} else {
@@ -73,7 +79,7 @@ class GitHubReporter implements Reporter {
 			println(''); // Newline after dots
 		}
 
-		var duration = haxe.Timer.stamp() * 1000 - suiteStartTime;
+		final duration = haxe.Timer.stamp() * 1000 - suiteStartTime;
 		println('${suiteName} completed in ${formatDuration(duration)}');
 		println('::endgroup::');
 	}
@@ -82,7 +88,14 @@ class GitHubReporter implements Reporter {
 		println('::group::Test Summary');
 		println('');
 
-		// Set GitHub Actions outputs
+		outputGitHubActions(result);
+		outputTestSummary(result);
+		outputFinalStatus(result);
+
+		println('::endgroup::');
+	}
+
+	function outputGitHubActions(result:TestRunResult):Void {
 		println('::set-output name=total::${result.total}');
 		println('::set-output name=passed::${result.passed}');
 		println('::set-output name=failed::${result.failed}');
@@ -90,7 +103,9 @@ class GitHubReporter implements Reporter {
 		println('::set-output name=skipped::${result.skipped}');
 		println('::set-output name=success::${result.isSuccess()}');
 		println('::set-output name=duration::${result.totalDuration}');
+	}
 
+	function outputTestSummary(result:TestRunResult):Void {
 		println('Test Results:');
 		println('  Total: ${result.total}');
 
@@ -112,16 +127,15 @@ class GitHubReporter implements Reporter {
 
 		println('  Duration: ${formatDuration(result.totalDuration)}');
 		println('');
+	}
 
+	function outputFinalStatus(result:TestRunResult):Void {
 		if (result.isSuccess()) {
 			println(color('✅ All tests passed!', GREEN));
 		} else {
 			println(color('❌ Some tests failed', RED));
-			// Set overall job status
 			println('::error::Test suite failed with ${result.failed} failed test(s) and ${result.errors} error(s)');
 		}
-
-		println('::endgroup::');
 	}
 
 	function getStatusText(status:TestStatus):String {
@@ -160,7 +174,7 @@ class GitHubReporter implements Reporter {
 		if (!useColors)
 			return text;
 
-		var code = switch (color) {
+		final code = switch (color) {
 			case RED: "\x1b[31m";
 			case GREEN: "\x1b[32m";
 			case YELLOW: "\x1b[33m";

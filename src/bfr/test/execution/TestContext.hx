@@ -1,4 +1,4 @@
-package bfr.test.runner;
+package bfr.test.execution;
 
 import bfr.async.Promise;
 import bfr.test.TestResult;

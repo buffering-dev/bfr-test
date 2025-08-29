@@ -6,7 +6,7 @@ import bfr.test.TestStatus;
 import bfr.test.annotations.TestInfo;
 import bfr.test.assertions.Assert;
 import bfr.test.assertions.AssertionError;
-import bfr.test.runner.TestContext.DefaultTestContext;
+import bfr.test.execution.TestContext.DefaultTestContext;
 import bfr.test.runner.TestExecutor;
 
 /**

@@ -18,7 +18,7 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertTrue_WithFalseValue_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertTrue(false), AssertionError);
-		Assert.assertEquals("Expected true but got false", error.message);
+		Assert.assertEquals("Expected condition to be true but was false", error.message);
 	}
 
 	@Test
@@ -36,7 +36,7 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertFalse_WithTrueValue_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertFalse(true), AssertionError);
-		Assert.assertEquals("Expected false but got true", error.message);
+		Assert.assertEquals("Expected condition to be false but was true", error.message);
 	}
 
 	@Test
@@ -50,7 +50,7 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertEquals_WithUnequalPrimitives_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertEquals(5, 6), AssertionError);
-		Assert.assertEquals("Values are not equal", error.message);
+		Assert.assertEquals("Expected values to be equal", error.message);
 	}
 
 	@Test
@@ -92,7 +92,7 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertNotEquals_WithEqualValues_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertNotEquals(5, 5), AssertionError);
-		Assert.assertEquals("Values should not be equal", error.message);
+		Assert.assertEquals("Expected values to be different", error.message);
 	}
 
 	@Test
@@ -104,7 +104,7 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertNull_WithNonNullValue_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertNull("not null"), AssertionError);
-		Assert.assertEquals("Expected null but got value", error.message);
+		Assert.assertEquals("Expected value to be null", error.message);
 	}
 
 	@Test
@@ -117,7 +117,7 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertNotNull_WithNullValue_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertNotNull(null), AssertionError);
-		Assert.assertEquals("Expected non-null value but got null", error.message);
+		Assert.assertEquals("Expected value to not be null", error.message);
 	}
 
 	@Test
@@ -135,7 +135,7 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertThrows_WithNonThrowingFunction_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertThrows(() -> {}, haxe.Exception), AssertionError);
-		Assert.assertEquals("Expected function to throw but it didn't", error.message);
+		Assert.assertEquals("Expected function to throw an exception but it completed normally", error.message);
 	}
 
 	@Test
@@ -155,13 +155,13 @@ class AssertionSystemTest {
 	@Test
 	public function testAssertMatches_WithNonMatchingPattern_ThrowsError():Void {
 		var error = Assert.assertThrows(() -> Assert.assertMatches("hello", ~/\d+/), AssertionError);
-		Assert.assertEquals("String does not match pattern", error.message);
+		Assert.assertEquals("String does not match expected pattern", error.message);
 	}
 
 	@Test
 	public function testFail_ThrowsAssertionError():Void {
 		var error = Assert.assertThrows(() -> Assert.fail(), AssertionError);
-		Assert.assertEquals("Test failed", error.message);
+		Assert.assertEquals("Test failed explicitly", error.message);
 	}
 
 	@Test
